@@ -1,5 +1,6 @@
 import { env } from "@/env";
 
+import { getAccessCode, getAdminCode } from "@/access";
 import type { CreateClientConfig } from "./generated/client.gen";
 
 // Called by the generated hey-api client on init (via `runtimeConfigPath` in
@@ -8,4 +9,9 @@ import type { CreateClientConfig } from "./generated/client.gen";
 export const createClientConfig: CreateClientConfig = (config) => ({
   ...config,
   baseUrl: env.VITE_API_URL.replace(/\/+$/u, ""),
+  headers: {
+    ...(config.headers ?? {}),
+    ...(getAccessCode() ? { "x-access-code": getAccessCode() } : {}),
+    ...(getAdminCode() ? { "x-admin-code": getAdminCode() } : {}),
+  },
 });
