@@ -1,0 +1,41 @@
+# Render Blueprint: deploys the physique-chimie app on Render's free plan, from this repository.
+#
+# Render creates both services from this file (New + > Blueprint), and prompts once for the
+# values marked `sync: false`: the Neon database URL, the Mistral API key, the seller code,
+# and the two URLs each service talks to. See docs/DEPLOIEMENT-RENDER.md for the walkthrough.
+
+services:
+  - type: web
+    name: pct-api
+    runtime: docker
+    dockerfilePath: ./deploy/docker/Dockerfile.api
+    dockerContext: .
+    healthCheckPath: /api/health/live
+    # Migrations run before the API starts, so a fresh Neon database is ready on first boot.
+    dockerCommand: sh -c "uv run --frozen --no-dev --no-sync --directory apps/api python -m cli pre-start && exec uv run --frozen --no-dev --no-sync --directory apps/api uvicorn api.main:app --host 0.0.0.0 --port $PORT --proxy-headers --timeout-graceful-shutdown 20"
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: POSTGRES_SSL_MODE
+        value: require
+      - key: MISTRAL_API_KEY
+        sync: false
+      - key: PCT_ADMIN_CODE
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: TELEMETRY_ENABLED
+        value: "false"
+      - key: MISTRAL_SECRETS_ENABLED
+        value: "false"
+
+  - type: web
+    name: pct-web
+    runtime: docker
+    dockerfilePath: ./deploy/docker/Dockerfile.web
+    dockerContext: .
+    envVars:
+      - key: VITE_API_URL
+        sync: false
+      - key: APP_NAME
+        value: Physique-Chimie
