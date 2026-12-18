@@ -29,6 +29,8 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "httpx>=0.28.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
 ]
 
 [tool.uv.sources]
@@ -39,3 +41,6 @@ env = { workspace = true }
 [tool.uv.build-backend]
 # The distribution is `api-app`, so the default module path would be `src/api_app`.
 module-name = "api"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

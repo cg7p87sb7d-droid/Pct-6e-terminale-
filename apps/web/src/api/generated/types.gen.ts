@@ -5,6 +5,114 @@ export type ClientOptions = {
 };
 
 /**
+ * Activation
+ */
+export type Activation = {
+    /**
+     * Code
+     */
+    code: string;
+};
+
+/**
+ * ActivationReply
+ */
+export type ActivationReply = {
+    /**
+     * Code
+     */
+    code: string;
+    /**
+     * Message
+     */
+    message: string;
+};
+
+/**
+ * Body_solve_file
+ */
+export type BodySolveFile = {
+    /**
+     * File
+     */
+    file: Blob | File;
+};
+
+/**
+ * Body_solve_image
+ */
+export type BodySolveImage = {
+    /**
+     * Image
+     */
+    image: Blob | File;
+};
+
+/**
+ * CodeReply
+ */
+export type CodeReply = {
+    /**
+     * Activated At
+     */
+    activated_at: string | null;
+    /**
+     * Code
+     */
+    code: string;
+    /**
+     * Duration Days
+     */
+    duration_days: number;
+    /**
+     * Expires At
+     */
+    expires_at: string | null;
+    /**
+     * Label
+     */
+    label: string;
+    /**
+     * Revoked
+     */
+    revoked: boolean;
+};
+
+/**
+ * ContentItem
+ */
+export type ContentItem = {
+    /**
+     * Answer
+     */
+    answer: string | null;
+    /**
+     * Body
+     */
+    body: string;
+    /**
+     * Chapter
+     */
+    chapter: string;
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Kind
+     */
+    kind: string;
+    /**
+     * Level
+     */
+    level: string;
+    /**
+     * Title
+     */
+    title: string;
+};
+
+/**
  * DependencyStatus
  */
 export type DependencyStatus = {
@@ -16,6 +124,34 @@ export type DependencyStatus = {
      * Reachable
      */
     reachable?: boolean | null;
+};
+
+/**
+ * GenerateCodes
+ */
+export type GenerateCodes = {
+    /**
+     * Count
+     */
+    count?: number;
+    /**
+     * Days
+     */
+    days?: number;
+    /**
+     * Label
+     */
+    label?: string;
+};
+
+/**
+ * HTTPValidationError
+ */
+export type HttpValidationError = {
+    /**
+     * Detail
+     */
+    detail?: Array<ValidationError>;
 };
 
 /**
@@ -38,6 +174,136 @@ export type HealthResponse = {
     status: 'ok' | 'degraded';
 };
 
+/**
+ * HistoryReply
+ */
+export type HistoryReply = {
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Resolution
+     */
+    resolution: string;
+    /**
+     * Source
+     */
+    source: string;
+};
+
+/**
+ * LevelReply
+ */
+export type LevelReply = {
+    /**
+     * Items
+     */
+    items: Array<ContentItem>;
+    /**
+     * Level
+     */
+    level: string;
+};
+
+/**
+ * NewContent
+ */
+export type NewContent = {
+    /**
+     * Answer
+     */
+    answer?: string | null;
+    /**
+     * Body
+     */
+    body: string;
+    /**
+     * Chapter
+     */
+    chapter: string;
+    /**
+     * Kind
+     */
+    kind: string;
+    /**
+     * Level
+     */
+    level: string;
+    /**
+     * Title
+     */
+    title: string;
+};
+
+/**
+ * SolveReply
+ */
+export type SolveReply = {
+    /**
+     * Resolution
+     */
+    resolution: string;
+    /**
+     * Source
+     */
+    source: string;
+};
+
+/**
+ * StatsReply
+ */
+export type StatsReply = {
+    /**
+     * Codes Active
+     */
+    codes_active: number;
+    /**
+     * Codes Total
+     */
+    codes_total: number;
+    /**
+     * Content Count
+     */
+    content_count: number;
+    /**
+     * Solves Total
+     */
+    solves_total: number;
+};
+
+/**
+ * ValidationError
+ */
+export type ValidationError = {
+    /**
+     * Context
+     */
+    ctx?: {
+        [key: string]: unknown;
+    };
+    /**
+     * Input
+     */
+    input?: unknown;
+    /**
+     * Location
+     */
+    loc: Array<string | number>;
+    /**
+     * Message
+     */
+    msg: string;
+    /**
+     * Error Type
+     */
+    type: string;
+};
+
 export type HealthData = {
     body?: never;
     path?: never;
@@ -53,3 +319,264 @@ export type HealthResponses = {
 };
 
 export type HealthResponse2 = HealthResponses[keyof HealthResponses];
+
+export type ActivateAccessCodeData = {
+    body: Activation;
+    path?: never;
+    query?: never;
+    url: '/api/v1/access/activate';
+};
+
+export type ActivateAccessCodeErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ActivateAccessCodeError = ActivateAccessCodeErrors[keyof ActivateAccessCodeErrors];
+
+export type ActivateAccessCodeResponses = {
+    /**
+     * Successful Response
+     */
+    200: ActivationReply;
+};
+
+export type ActivateAccessCodeResponse = ActivateAccessCodeResponses[keyof ActivateAccessCodeResponses];
+
+export type ListAccessCodesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/codes';
+};
+
+export type ListAccessCodesResponses = {
+    /**
+     * Response List Access Codes
+     *
+     * Successful Response
+     */
+    200: Array<CodeReply>;
+};
+
+export type ListAccessCodesResponse = ListAccessCodesResponses[keyof ListAccessCodesResponses];
+
+export type CreateAccessCodesData = {
+    body: GenerateCodes;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/codes';
+};
+
+export type CreateAccessCodesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreateAccessCodesError = CreateAccessCodesErrors[keyof CreateAccessCodesErrors];
+
+export type CreateAccessCodesResponses = {
+    /**
+     * Response Create Access Codes
+     *
+     * Successful Response
+     */
+    200: Array<CodeReply>;
+};
+
+export type CreateAccessCodesResponse = CreateAccessCodesResponses[keyof CreateAccessCodesResponses];
+
+export type RevokeAccessCodeData = {
+    body?: never;
+    path: {
+        /**
+         * Code
+         */
+        code: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/codes/revoke/{code}';
+};
+
+export type RevokeAccessCodeErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type RevokeAccessCodeError = RevokeAccessCodeErrors[keyof RevokeAccessCodeErrors];
+
+export type RevokeAccessCodeResponses = {
+    /**
+     * Successful Response
+     */
+    200: CodeReply;
+};
+
+export type RevokeAccessCodeResponse = RevokeAccessCodeResponses[keyof RevokeAccessCodeResponses];
+
+export type AddContentData = {
+    body: NewContent;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/content';
+};
+
+export type AddContentErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type AddContentError = AddContentErrors[keyof AddContentErrors];
+
+export type AddContentResponses = {
+    /**
+     * Response Add Content
+     *
+     * Successful Response
+     */
+    200: CodeReply | {
+        [key: string]: string;
+    };
+};
+
+export type AddContentResponse = AddContentResponses[keyof AddContentResponses];
+
+export type UsageStatsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/stats';
+};
+
+export type UsageStatsResponses = {
+    /**
+     * Successful Response
+     */
+    200: StatsReply;
+};
+
+export type UsageStatsResponse = UsageStatsResponses[keyof UsageStatsResponses];
+
+export type ListContentData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Level
+         */
+        level: string;
+    };
+    url: '/api/v1/content';
+};
+
+export type ListContentErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListContentError = ListContentErrors[keyof ListContentErrors];
+
+export type ListContentResponses = {
+    /**
+     * Successful Response
+     */
+    200: LevelReply;
+};
+
+export type ListContentResponse = ListContentResponses[keyof ListContentResponses];
+
+export type ListLevelsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/content/levels';
+};
+
+export type ListLevelsResponses = {
+    /**
+     * Response List Levels
+     *
+     * Successful Response
+     */
+    200: Array<string>;
+};
+
+export type ListLevelsResponse = ListLevelsResponses[keyof ListLevelsResponses];
+
+export type SolveFileData = {
+    body: BodySolveFile;
+    path?: never;
+    query?: never;
+    url: '/api/v1/solve/file';
+};
+
+export type SolveFileErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SolveFileError = SolveFileErrors[keyof SolveFileErrors];
+
+export type SolveFileResponses = {
+    /**
+     * Successful Response
+     */
+    200: SolveReply;
+};
+
+export type SolveFileResponse = SolveFileResponses[keyof SolveFileResponses];
+
+export type SolveHistoryData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/solve/history';
+};
+
+export type SolveHistoryResponses = {
+    /**
+     * Response Solve History
+     *
+     * Successful Response
+     */
+    200: Array<HistoryReply>;
+};
+
+export type SolveHistoryResponse = SolveHistoryResponses[keyof SolveHistoryResponses];
+
+export type SolveImageData = {
+    body: BodySolveImage;
+    path?: never;
+    query?: never;
+    url: '/api/v1/solve/image';
+};
+
+export type SolveImageErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SolveImageError = SolveImageErrors[keyof SolveImageErrors];
+
+export type SolveImageResponses = {
+    /**
+     * Successful Response
+     */
+    200: SolveReply;
+};
+
+export type SolveImageResponse = SolveImageResponses[keyof SolveImageResponses];
